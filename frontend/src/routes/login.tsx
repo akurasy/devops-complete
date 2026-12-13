@@ -85,7 +85,7 @@ function Login() {
           mb={4}
         />
         <Center as="h1" fontSize="xl" fontWeight="semibold">
-          DevOps Project For Jean and Tade
+          DevOps Project For Babatunde
         </Center>
         <FormControl id="username" isInvalid={!!errors.username || !!error}>
           <Input
