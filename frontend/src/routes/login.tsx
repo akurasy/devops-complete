@@ -84,6 +84,9 @@ function Login() {
           alignSelf="center"
           mb={4}
         />
+        <Center as="h1" fontSize="xl" fontWeight="semibold">
+          DevOps Project
+        </Center>
         <FormControl id="username" isInvalid={!!errors.username || !!error}>
           <Input
             id="username"

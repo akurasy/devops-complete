@@ -1,0 +1,6 @@
+.env
+.env.*
+.scannerwork
+sonar-scanner-*.zip
+node_modules
+dist

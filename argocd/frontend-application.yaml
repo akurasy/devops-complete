@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: frontend
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/akurasy/devops-complete.git
+    targetRevision: dev
+    path: argocd/frontend
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
