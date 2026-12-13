@@ -9,6 +9,7 @@ on:
       - 'Terraform/**'
       - 'README.md'
       - '.github/workflows/backend.yaml'
+      - 'argocd/frontend/deployment.yaml'
       - 'images/**'
   pull_request:
     branches:
