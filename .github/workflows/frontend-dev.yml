@@ -115,25 +115,25 @@ jobs:
           docker push ${{ env.IMAGE_URI }}  # Use the IMAGE_URI from the environment variable
 
 
-  # update-newtag-in-helm-chart:
-  #   runs-on: ubuntu-latest
+  update-newtag-in-helm-chart:
+    runs-on: ubuntu-latest
 
-  #   needs: docker_build_scan_push
+    needs: docker_build_scan_push
 
-  #   steps:
-  #   - name: Checkout repository
-  #     uses: actions/checkout@v4
-  #     with:
-  #       token: ${{ secrets.GIT_TOKEN }}
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        token: ${{ secrets.GIT_TOKEN }}
 
-  #   - name: Update tag in Helm chart
-  #     run: |
-  #       sed -i 's/tag: .*/tag: "${{ github.sha }}"/' Kubernetes/helm/fastapi-chart/values-frontend-dev.yaml
+    - name: Update tag in Deploy File
+      run: |
+        sed -i 's|image: 069857851439.dkr.ecr.us-east-1.amazonaws.com/frontend:.*|image: 069857851439.dkr.ecr.us-east-1.amazonaws.com/frontend:${{ github.sha }}|' argocd/frontend/deployment.yaml
 
-  #   - name: Commit and push changes
-  #     run: |
-  #       git config --global user.email "akurracy@gmail.com"
-  #       git config --global user.name "Oke Babatunde"
-  #       git add Kubernetes/helm/fastapi-chart/values-frontend-dev.yaml
-  #       git commit -m "Update tag in Helm chart Frontend dev"
-  #       git push
+    - name: Commit and push changes
+      run: |
+        git config --global user.email "akurracy@gmail.com"
+        git config --global user.name "Oke Babatunde"
+        git add Kubernetes/helm/fastapi-chart/values-frontend-dev.yaml
+        git commit -m "Update tag in Helm chart Frontend dev"
+        git push
